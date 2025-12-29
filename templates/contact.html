@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Apex Trust Bank - Contact</title>
+
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='image/symbol.ico') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='home.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+  </head>
+
+  <body style="background-color: #d8d7d7">
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light"
+      style="background-color: #303030"
+    >
+      <a class="navbar-brand text-white pl-4" href="{{ url_for('index') }}">
+        <img
+          src="{{ url_for('static', filename='image/logo.png') }}"
+          width="30"
+          height="30"
+        />
+        Apex Trust Bank
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto pr-4">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('index') }}"
+              >Home</a
+            >
+          </li>
+
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle text-white"
+              data-toggle="dropdown"
+              >Services</a
+            >
+            <div class="dropdown-menu">
+              <a
+                class="dropdown-item"
+                href="{{ url_for('personal_loan_calculator') }}"
+                >Personal Loan Calculator</a
+              >
+              <a
+                class="dropdown-item"
+                href="{{ url_for('gold_loan_calculator') }}"
+                >Gold Loan Calculator</a
+              >
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('contact_page') }}"
+              >Contact</a
+            >
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('signup_page') }}"
+              >Signup / Login</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- CONTACT INFO -->
+    <div class="container mt-4">
+      <section
+        class="p-3"
+        style="background-color: #cfcfcf; border: 2px solid black"
+      >
+        <h3>Contact Information</h3>
+        <p><strong>Apex Trust Bank</strong></p>
+        <p>123 Main Street</p>
+        <p>Chennai, Tamil Nadu 600004</p>
+        <p>Phone: (123) 456-7890</p>
+        <p>
+          Email:
+          <a href="mailto:contact@apextrust.com" class="text-dark"
+            >contact@apextrust.com</a
+          >
+        </p>
+      </section>
+      {% if success %}
+      <div class="alert alert-success">
+        Thank you! Your message has been received.
+      </div>
+      {% endif %}
+
+      <!-- CONTACT FORM -->
+      <section
+        class="mt-4 p-3"
+        style="background-color: #cfcfcf; border: 2px solid black"
+      >
+        <h3>Contact Form</h3>
+
+        <form method="post" action="/contact">
+          <div class="form-group">
+            <label>Name</label>
+            <input
+              type="text"
+              name="name"
+              class="form-control"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Feedback</label>
+            <textarea
+              name="message"
+              class="form-control"
+              rows="3"
+              placeholder="Leave your feedback here"
+              required
+            ></textarea>
+          </div>
+
+          <button class="btn btn-outline-dark">Submit</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- MAP -->
+    <div class="text-center mt-4">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28139.340199149992!2d80.2448843533596!3d13.043761846460496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52689bb60132bb%3A0x549cf8edf62b60a!2sMarina%20Beach!5e1!3m2!1sen!2sin!4v1767029376778!5m2!1sen!2sin"
+        width="400"
+        height="300"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      >
+      </iframe>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="container text-center mt-4">
+      <p><strong>We are also on</strong></p>
+      <img src="{{ url_for('static', filename='image/fb.png') }}" width="45" />
+      <img src="{{ url_for('static', filename='image/ig.png') }}" width="45" />
+      <img
+        src="{{ url_for('static', filename='image/tweet.png') }}"
+        width="45"
+      />
+    </div>
+
+    <!-- FOOTER -->
+    <footer
+      class="text-center text-white mt-4 p-3"
+      style="background-color: #303030"
+    >
+      &copy; 2023 Apex Trust Bank. All rights reserved.
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </body>
+</html>

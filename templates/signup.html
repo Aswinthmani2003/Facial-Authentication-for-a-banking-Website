@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Apex Trust Bank - Sign Up</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='image/symbol.ico') }}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='signup.css') }}">
+</head>
+
+<body style="background-color:#D8D7D7;">
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#303030;">
+    <a class="navbar-brand pl-4" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='image/logo.png') }}" width="30" height="30">
+        Apex Trust Bank
+    </a>
+</nav>
+
+<div class="container mt-4" style="background-color:#CFCFCF; outline:solid;">
+    <div class="row">
+
+        <!-- LEFT -->
+        <div class="col-md-6 border-right">
+            <h2>Sign Up</h2>
+
+            <form id="signup-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text"
+                           class="form-control"
+                           id="signup-username"
+                           name="signup-username"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-group">
+                        <input type="password"
+                               class="form-control"
+                               id="signup-password"
+                               name="signup-password"
+                               required>
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="fa fa-eye-slash" id="toggle-password"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden image field -->
+                <input type="file" id="face-image" name="image" hidden>
+
+                <button type="button" class="btn btn-primary" id="start-signup">
+                    Start Face Enrollment
+                </button>
+
+                <button type="button" class="btn btn-success" id="add-face" disabled>
+                    Capture Face
+                </button>
+            </form>
+
+            <p class="mt-2" id="result"></p>
+            <a href="{{ url_for('authentication_page') }}">Already have an account? Log in</a>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-md-6">
+            <video id="video-element" autoplay class="w-100"></video>
+            <canvas id="canvas" hidden></canvas>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer text-center py-3">
+    &copy; 2023 Apex Trust Bank
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="{{ url_for('static', filename='signup.js') }}"></script>
+
+</body>
+</html>

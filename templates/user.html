@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apex Trust Bank - Dashboard</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='image/symbol.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='user.css') }}">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body style="background-color:#D8D7D7;">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#303030;">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='image/logo.png') }}" width="30" height="30">
+      Apex Trust Bank
+    </a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('user_page') }}">Accounts</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown">Services</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="{{ url_for('personal_loan_calculator') }}">
+              Personal Loan Calculator
+            </a>
+            <a class="dropdown-item" href="{{ url_for('gold_loan_calculator') }}">
+              Gold Loan Calculator
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-danger" href="{{ url_for('logout') }}">
+            Logout
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ACCOUNT SUMMARY -->
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6">
+      <h3>Welcome, {{ username }}</h3>
+      <p>Your Account Balance: ₹10,000</p>
+    </div>
+
+    <div class="col-md-6">
+      <h4>Recent Transactions</h4>
+      <ul class="list-group border">
+        <li class="list-group-item">Payment: ₹100 to XYZ Corp</li>
+        <li class="list-group-item">Withdrawal: ₹200 from ATM</li>
+        <li class="list-group-item">Deposit: ₹500 from Salary</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK LINKS -->
+<div class="container mt-5">
+  <h4>Quick Links</h4>
+  <div class="row">
+
+    <div class="col-md-3">
+      <p><b>Money Transfers</b></p>
+      <button class="btn btn-outline-dark">Transfer</button>
+    </div>
+
+    <div class="col-md-3">
+      <p><b>Bill Payments</b></p>
+      <button class="btn btn-outline-dark">Pay Bills</button>
+    </div>
+
+    <div class="col-md-3">
+      <p><b>Loans</b></p>
+      <button class="btn btn-outline-dark">Apply</button>
+    </div>
+
+    <div class="col-md-3">
+      <p><b>Support</b></p>
+      <a href="{{ url_for('contact') }}" class="btn btn-outline-dark">Contact</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center py-3 mt-5">
+  &copy; 2023 Apex Trust Bank. All rights reserved.
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

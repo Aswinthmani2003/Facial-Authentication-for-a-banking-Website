@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apex Trust Bank - Gold Loan Calculator</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='image/symbol.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body style="background-color:#D8D7D7;">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light" style="background-color:#303030;">
+  <a class="navbar-brand text-white pl-4" href="{{ url_for('index') }}">
+    <img src="{{ url_for('static', filename='image/logo.png') }}" width="30" height="30">
+    Apex Trust Bank
+  </a>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto pr-4">
+      <li class="nav-item">
+        <a class="nav-link text-white" href="{{ url_for('index') }}">Home</a>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" data-toggle="dropdown">
+          Services
+        </a>
+        <div class="dropdown-menu">
+          <a class="dropdown-item" href="{{ url_for('personal_loan_calculator') }}">
+            Personal Loan Calculator
+          </a>
+          <a class="dropdown-item active" href="{{ url_for('gold_loan_calculator') }}">
+            Gold Loan Calculator
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link text-white" href="{{ url_for('contact') }}">Contact</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link text-white" href="{{ url_for('signup_page') }}">Signup / Login</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="p-4" style="background-color:#CFCFCF; border:2px solid black;">
+        <h3>Gold Loan Calculator</h3>
+
+        <form id="goldLoanCalculatorForm">
+          <div class="form-group">
+            <label>Gold Value (₹)</label>
+            <input type="number" class="form-control" id="goldValue" required>
+          </div>
+
+          <div class="form-group">
+            <label>Loan Amount (₹)</label>
+            <input type="number" class="form-control" id="loanAmount" required>
+          </div>
+
+          <div class="form-group">
+            <label>Desired LTV Ratio (%)</label>
+            <input type="number" class="form-control" id="ltvRatio" required>
+          </div>
+
+          <button type="submit" class="btn btn-dark">
+            Calculate EMI
+          </button>
+
+          <p class="mt-3" id="goldEmiResult"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="{{ url_for('static', filename='gcalc.js') }}"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
